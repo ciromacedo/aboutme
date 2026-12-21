@@ -170,7 +170,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--axis)}
    Para ajustar a apresentação, mexa só neste bloco.
    ===================================================================== */
 const CONFIG = {
-  cliente: new URLSearchParams(location.search).get('cliente') || 'Laboratório Modelo',
+  cliente: new URLSearchParams(location.search).get('cliente') || 'Solocria',
   meses: 6,                 // meses de histórico
   conversasPorDia: [20, 34],// volume em dia útil: no início e no fim do histórico
   valorPorResposta: [0.12, 0.22], // R$ cobrados por resposta da IA (faixa)
@@ -394,7 +394,7 @@ function telaPainel(){
   const mx=Math.max(1,...calor.flat()), ordem=[1,2,3,4,5,6,0];
   const rotP={hoje:'Hoje',7:'7 dias',30:'30 dias',90:'90 dias',tudo:CONFIG.meses+' meses'};
   $('#main').innerHTML=`
-  <div class="topo"><div><h1>Visão geral</h1><p class="sub">O atendimento do ${esc(CONFIG.cliente)} pelo WhatsApp</p></div>
+  <div class="topo"><div><h1>Visão geral</h1><p class="sub">O atendimento da ${esc(CONFIG.cliente)} pelo WhatsApp</p></div>
     <div class="dir"><span class="demo">Demonstração · dados ilustrativos</span>
     <div class="seg" role="group" aria-label="Período">${['hoje','7','30','90','tudo'].map(k=>`<button data-p="${k}" class="${String(periodo)===k?'ativo':''}">${rotP[k]}</button>`).join('')}</div></div></div>
   <div class="quadro agora"><span class="vivo"><i></i>Agora</span>
