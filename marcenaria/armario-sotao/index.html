@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armário para sótão em pinus</title>
+<meta name="claude:search" content="Visualizador 3D interativo de um armário de pinus para sótão com teto inclinado. A pessoa gira o modelo, abre as seis portas, ajusta medidas e prateleiras, confere colisões e exporta o plano de corte em CSV ou PDF. Tela dividida entre a cena 3D e um painel de controles. Também: projeto de marcenaria, configurador de móvel, lista de corte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 2l14 5v8H1z' fill='%2374202f'/%3E%3Cpath d='M8 4.5V15' stroke='%23e8c48f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/" } }
+</script>
+</head>
+<body>
+<main id="viewer" aria-label="Modelo 3D do armário">
+  <header>
+    <h1>Armário para sótão em pinus</h1>
+    <p id="summary"></p>
+  </header>
+  <p id="hint" role="status"></p>
+  <div id="camera" role="group" aria-label="Câmera">
+    <button data-orbit="-30" aria-label="Girar para a esquerda" title="Girar para a esquerda">↺</button>
+    <button data-orbit="30" aria-label="Girar para a direita" title="Girar para a direita">↻</button>
+    <button data-zoom="0.8" aria-label="Aproximar" title="Aproximar">+</button>
+    <button data-zoom="1.25" aria-label="Afastar" title="Afastar">−</button>
+    <button id="center" title="Centralizar modelo">Centralizar</button>
+  </div>
+  <section id="part" hidden aria-live="polite"></section>
+  <p id="loading">Montando o modelo…</p>
+</main>
+
+<aside id="panel">
+  <nav id="tabs" role="tablist" aria-label="Seções do painel"></nav>
+  <div id="content"></div>
+</aside>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
